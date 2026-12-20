@@ -1,8 +1,19 @@
 # Neurarium · 人脑功能图谱
 
-**简体中文**　|　[English](README.en.md)　·　[快速启动](#快速启动)　·　[录入文献](#录入文献)　·　[桌面版](#构建桌面版)　·　[MCP](docs/MCP.md)
+**简体中文**　|　[English](README.en.md)　·　[下载桌面版](#下载桌面版)　·　[快速启动](#快速启动)　·　[录入文献](#录入文献)　·　[从源码构建](#构建桌面版)　·　[MCP](docs/MCP.md)
 
 ![Neurarium 理念图。视觉引导抓取示例把双眼视差、深度概念、目标选择和伸手抓取与五个脑区联系起来。](docs/neurarium.png)
+
+## 下载桌面版
+
+| 系统 | 下载 v1.1.0 | 启动方式 |
+| --- | --- | --- |
+| Windows 10 / 11，Intel 或 AMD 64 位 | [Windows x64 免安装包（ZIP）](https://github.com/saikastxy/Neurarium/releases/download/v1.1.0/Neurarium-Windows-x64.zip) | **全部解压**，保留同目录的文件和文件夹，双击 `Neurarium.exe`。 |
+| macOS 13 及以上，Apple Silicon（M 系列） | [Mac 版（ZIP）](https://github.com/saikastxy/Neurarium/releases/download/v1.1.0/Neurarium-Apple-Silicon.zip) | 解压后将 `Neurarium.app` 拖入“应用程序”文件夹，再打开应用。 |
+
+两个版本均内置离线图谱，浏览和编辑无需另装 Node.js。Windows 版未签名，Mac 版使用临时签名，未经 Apple 公证。可在 [v1.1.0 发布页](https://github.com/saikastxy/Neurarium/releases/tag/v1.1.0)核对 SHA-256 校验值。
+
+## 项目理念
 
 **拿起同一个杯子时，如果只改变看到的深度线索，手指会张得更开吗？**
 
@@ -16,7 +27,7 @@ Neurarium 帮助设计、心理与行为研究者把这类问题放到三维脑�
 
 ## 快速启动
 
-使用 Node.js 24、npm 和支持 WebGL 2 的浏览器。仓库已包含处理好的三维模型。
+如果想从源码运行浏览器预览，请准备 Node.js 24、npm 和支持 WebGL 2 的浏览器。仓库已包含处理好的三维模型。
 
 ```sh
 git clone https://github.com/saikastxy/Neurarium.git
@@ -25,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-打开 [本地工作台](http://127.0.0.1:5173/)，默认显示“视觉引导抓取”。按 `Ctrl+C` 停止服务。浏览器预览把自建情境保存在当前站点的本地存储中。若需与本机 MCP 共用资料库，请[构建桌面版](#构建桌面版)。
+打开 [本地工作台](http://127.0.0.1:5173/)，默认显示“视觉引导抓取”。按 `Ctrl+C` 停止服务。浏览器预览把自建情境保存在当前站点的本地存储中。若需与本机 MCP 共用资料库，请使用[桌面版](#下载桌面版)。
 
 ![实际工作台中打开的视觉引导抓取示例](docs/工作台.png)
 
@@ -65,7 +76,7 @@ npm run dev
 
 ## 构建桌面版
 
-克隆仓库并运行 `npm ci` 后，在项目根目录执行对应命令。构建产物位于本机 `dist/`，仓库只提供源码和项目资源。打包后浏览和编辑无需另装 Node.js。
+克隆仓库并运行 `npm ci` 后，在项目根目录执行对应命令。构建产物位于本机 `dist/`。
 
 | 运行平台 | 构建与启动 |
 | --- | --- |

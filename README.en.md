@@ -1,8 +1,19 @@
 # Neurarium · Functional Brain Atlas
 
-[简体中文](README.md)　|　**English**　·　[Quick start](#quick-start)　·　[Add a paper](#add-a-paper)　·　[Desktop builds](#desktop-builds)　·　[Connect an agent](#connect-an-agent)
+[简体中文](README.md)　|　**English**　·　[Downloads](#downloads)　·　[Quick start](#quick-start)　·　[Add a paper](#add-a-paper)　·　[Desktop builds](#desktop-builds)　·　[Connect an agent](#connect-an-agent)
 
 ![Neurarium concept art showing five regions in the visually guided grasping example, from visual perception to hand movement.](docs/neurarium.png)
+
+## Downloads
+
+| System | Download v1.1.0 | How to launch |
+| --- | --- | --- |
+| Windows 10 / 11, 64-bit Intel or AMD | [Windows x64 portable ZIP](https://github.com/saikastxy/Neurarium/releases/download/v1.1.0/Neurarium-Windows-x64.zip) | **Extract the entire archive** and open `Neurarium.exe`. Keep the extracted files and folders together. |
+| macOS 13 or later, Apple Silicon (M series) | [Mac ZIP](https://github.com/saikastxy/Neurarium/releases/download/v1.1.0/Neurarium-Apple-Silicon.zip) | Unzip the archive, drag `Neurarium.app` to Applications and open it. |
+
+Both apps include the offline atlas. Browsing and editing require no separate Node.js installation. The Windows build is unsigned. The Mac build is ad hoc signed and has not been notarized by Apple. Check the SHA-256 hashes on the [v1.1.0 release page](https://github.com/saikastxy/Neurarium/releases/tag/v1.1.0).
+
+## Project concept
 
 **When you reach for the same cup, would changing the visual depth cues change how far you spread your fingers?**
 
@@ -16,7 +27,7 @@ Version 1.1 includes **37 scenarios, 90 tags, 47 functional regions and 65 refer
 
 ## Quick start
 
-Use Node.js 24, npm and a browser with WebGL 2. The processed 3D models are included.
+To run the browser preview from source, use Node.js 24, npm and a browser with WebGL 2. The processed 3D models are included.
 
 ```sh
 git clone https://github.com/saikastxy/Neurarium.git
@@ -25,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Open the [local workspace](http://127.0.0.1:5173/). Press `Ctrl+C` in the terminal to stop the server. The browser preview stores scenarios in local storage for this site. Use a [desktop build](#desktop-builds) to share a library with the local MCP server.
+Open the [local workspace](http://127.0.0.1:5173/). Press `Ctrl+C` in the terminal to stop the server. The browser preview stores scenarios in local storage for this site. Use the [desktop app](#downloads) to share a library with the local MCP server.
 
 **The interface is primarily in Chinese.** Choose **标注 → English** at the top left for English region labels. The orientation ring has a separate language setting under the sliders icon (**显示设置**). The instructions below include the Chinese controls you will see on screen.
 

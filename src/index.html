@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' data: file:; style-src 'self' 'unsafe-inline' file:; object-src 'none'; connect-src 'none'">
+  <title>Neurarium · 人脑功能图谱</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wordmark"><svg viewBox="0 0 46 40" width="42" height="38" aria-hidden="true"><path fill="currentColor" d="M0 35 18 4h9L9 35zm14 0L30 7l4.6 8L23 35zm14 0 9-15 9 15z"/></svg>Neurarium</div>
+  <div class="brand-cn">人脑功能图谱</div>
+  <nav aria-label="工作台">
+    <button data-act="library" data-icon="library">情境库</button>
+    <button data-act="help" class="square" data-icon="help" title="使用指南与数据来源" aria-label="使用指南与数据来源"></button>
+    <span class="vr"></span>
+    <button data-act="export" class="primary" data-icon="download">导出图像</button>
+  </nav>
+</header>
+<main>
+  <section id="workspace" aria-label="脑区可视化">
+    <div id="stage">
+      <div id="canvas" aria-label="三维脑模型，拖动旋转，滚轮缩放，点击查看脑区" tabindex="0"></div>
+      <div class="tools">
+        <div class="menu-holder"><button id="view" data-act="view" aria-haspopup="true"></button><div id="view-menu" class="popup"></div></div>
+        <div class="menu-holder"><button id="style" data-act="style" aria-haspopup="true"></button><div id="style-menu" class="popup"></div></div>
+        <div class="menu-holder"><button class="square" data-act="options" data-icon="sliders" aria-label="显示设置" title="显示设置"></button><div id="options-menu" class="popup"></div></div>
+        <div class="menu-holder"><button id="label-menu-trigger" data-act="label" data-icon="label" aria-haspopup="true">标注</button><div id="label-menu" class="popup"></div></div>
+        <button id="colors" data-act="colors" title="脑区与连线配色"><i></i>配色</button>
+      </div>
+      <button data-act="focus" id="focus" class="square" title="专注视图 (F)" aria-label="专注视图"></button>
+      <div class="zoom-tools">
+        <button class="square" data-act="plus" data-icon="plus" title="放大" aria-label="放大"></button>
+        <button class="square" data-act="minus" data-icon="minus" title="缩小" aria-label="缩小"></button>
+        <i></i>
+        <button class="square" data-act="reset" data-icon="frame" title="重置视图 (R)" aria-label="重置视图"></button>
+        <button class="square" data-act="labels" id="labels" data-icon="label" title="显示或隐藏标注 (L)" aria-label="显示或隐藏标注"></button>
+        <button class="square" data-act="ring" id="ring" data-icon="compass" title="显示或隐藏方位环" aria-label="显示或隐藏方位环"></button>
+      </div>
+      <div class="orientation" id="orientation"></div>
+      <div id="slice" hidden></div>
+      <div id="tooltip"></div>
+      <div id="loading"><span></span>载入脑图谱</div>
+    </div>
+    <section id="recommendation" aria-label="通路推荐"></section>
+  </section>
+  <aside id="sidebar">
+    <div class="side-top">
+      <div class="section-title"><h1>功能标签</h1><button class="muted" data-act="clear" data-icon="clear">清空选择</button></div>
+      <div id="query"><span data-icon="search"></span><input id="search" type="search" placeholder="搜索现象、标签或脑区" aria-label="搜索现象、标签或脑区" autocomplete="off" spellcheck="false"><kbd>/</kbd><button class="square" data-act="cancelSearch" aria-label="取消搜索" data-icon="close"></button></div>
+    </div>
+    <div id="layers"></div>
+    <div id="results" hidden></div>
+    <div id="selection"></div>
+    <section id="palette-panel" hidden aria-label="脑区与连线配色"></section>
+  </aside>
+</main>
+<footer>
+  <span id="model-name"></span><span class="instructions"><span data-icon="mouse"></span>拖动旋转<span class="dot"></span>滚轮缩放<span class="dot"></span>点击查看脑区</span>
+  <button data-act="help">功能关联示意 · 仅供研究探索</button>
+</footer>
+<dialog id="dialog"><div id="dialog-body"></div></dialog>
+<div id="toast" role="status"></div>
+<script defer src="atlas.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

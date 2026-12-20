@@ -1,0 +1,30 @@
+Neurarium 人脑功能图谱 · Windows x64
+
+首次启动
+
+1. 在 Windows 10 或 11（64 位 Intel / AMD）上，右键点击 ZIP，选择“全部解压”。
+2. 打开解压后的文件夹，双击 Neurarium.exe。请将它与 resources、locales 和 DLL 文件放在一起。
+3. 看到“视觉引导抓取”后，拖动大脑旋转，滚轮缩放，按住 Shift 拖动平移。
+
+应用内置三维模型和运行环境。浏览和编辑无需联网，也无需另装 Node.js。
+点击文献链接会打开系统默认浏览器。若显卡无法启用 WebGL 2，可选择
+“使用软件渲染重启”。此模式使用处理器绘图，速度较慢，正常启动时仍优先使用显卡。
+此版本未做 Windows 代码签名，系统可能提示发布者未知。请核实文件来源。
+
+常用操作
+
+按 / 搜索，空格播放通路，R 重置视图，L 切换标注，F 专注模式，F11 切换全屏。
+拖动标注可以调整位置，按住 Alt 单击可复位。按 Ctrl+S 导出 PNG、JPEG 或 TIFF。
+PNG 和 TIFF 可保留透明背景。点击右上角的问号查看详细指南。
+
+情境库与备份
+
+点“情境库”新建库、录入文献或复制内置示例。保存第一条记录后，在资源管理器
+地址栏输入 %LOCALAPPDATA%\Neurarium 即可找到当前用户的 library.json。
+退出应用并关闭相关 MCP 客户端后再备份。更新程序只需解压新版到新文件夹。
+从 Mac 迁移时可复制 ~/Library/Application Support/NeuroScope/library.json
+到上述目录。如已有同名文件，请先另外备份，直接替换不会合并两个库。
+
+如需连接 Agent，另装 Node.js 24 或更新版本，在“情境库 → Agent · MCP”
+复制本机配置。更换应用目录后须更新脚本路径。详细说明见 resources\app\mcp\MCP.md。
+图谱来源与许可见 resources\app\web\licenses。功能关联仅供研究探索，不能用于诊断。

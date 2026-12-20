@@ -1,0 +1,5 @@
+# Preserve atlas bytes even when a checkout enables automatic CRLF conversion.
+assets/atlas/*.bin binary
+assets/atlas/*.labels binary
+assets/atlas/*.ao binary
+assets/atlas/LICENSE-*.txt -text
